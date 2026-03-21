@@ -1,0 +1,54 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #a394f5;
+}
+
+
+.app-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;   /* horizontal center */
+  align-items: center;       /* vertical center */
+  background: linear-gradient(135deg,#9c8bd8,#8f7ed9);
+}
+/* Weather App*/
+.app {
+  width: 400px;
+  justify-content: center;
+  align-items: center;  
+  margin: 60px auto;
+  text-align: center;
+  background: rgb(88, 69, 69);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+input {
+  flex: 1;
+  padding: 10px;
+}
+
+button {
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.weather-card {
+  text-align: left;
+  margin-top: 20px;
+  background: #110e0e;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.error {
+  color: red;
+}
