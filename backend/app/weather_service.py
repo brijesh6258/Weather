@@ -1,22 +1,3 @@
-# import requests
-# from app.config import API_KEY
-
-# def fetch_weather(city: str):
-#     url = f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}&units=metric"
-#     response = requests.get(url)
-
-#     if response.status_code != 200:
-#         raise Exception("City not found or weather API error")
-
-#     data = response.json()
-
-#     return {
-#         "city": data["name"],
-#         "temperature": data["main"]["temp"],
-#         "humidity": data["main"]["humidity"],
-#         "wind_speed": data["wind"]["speed"],
-#         "description": data["weather"][0]["description"]
-#     }
 import requests
 from app.config import API_KEY, BASE_URL
 
@@ -43,10 +24,18 @@ def fetch_weather(city: str):
         raise Exception(error_message)
 
     return {
-        "city": data["name"],
-        "temperature": data["main"]["temp"],
-        "humidity": data["main"]["humidity"],
-        "wind_speed": data["wind"]["speed"],
-        "description": data["weather"][0]["description"]
-        
+        "name": data["name"],
+        "main": {
+            "temp": data["main"]["temp"],
+            "humidity": data["main"]["humidity"]
+        },
+        "weather": [
+            {
+                "main": data["weather"][0]["main"],
+                "description": data["weather"][0]["description"]
+            }
+        ],
+        "wind": {
+            "speed": data["wind"]["speed"]
+        }
     }
